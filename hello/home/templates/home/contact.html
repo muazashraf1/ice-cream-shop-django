@@ -1,0 +1,44 @@
+{% extends 'home/base.html' %}
+
+{% block title %}Contact{% endblock title %}
+
+{% block body %}
+
+<div class="container my-4">
+    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=874&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        height="400" width="1100" alt="">
+
+
+    <h1 class="text-center py-4">Contact Us.</h1>
+
+    <form method="post" action="/contact">
+        {% csrf_token %}
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="basic-addon1">Name</span>
+            <input type="text" class="form-control" placeholder="Username" aria-label="Username"
+                aria-describedby="basic-addon1" name="name">
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="basic-addon1">Email</span>
+            <input type="text" class="form-control" placeholder="Enter your Email" aria-label="Username"
+                aria-describedby="basic-addon1" name="email">
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="basic-addon1">Phone number</span>
+            <input type="phone" class="form-control" placeholder="Enter your contact number" aria-label="Username"
+                aria-describedby="basic-addon1" name="phone">
+        </div>
+
+        <div class="input-group">
+            <span class="input-group-text">Tell me why you contact me.</span>
+            <textarea class="form-control" aria-label="With textarea" name="desc"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-secondary my-4">Submit</button>
+    </form>
+
+</div>
+
+{% endblock body %}
